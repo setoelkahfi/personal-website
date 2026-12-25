@@ -1,33 +1,33 @@
-# personal-website
+# setoelkahfi.com
 
-This is the source and **nginx** config file for my personal website.
+A static site about my open-source packages:
 
-## deployment
-
-Given you have the key to the server:
-
-```bash
-$ scp index.html deploy@api.smbcloud.xyz:/var/www/setoelkahfi.com
-```
-
-Of course that will not work because of the `permission denied` error. So, upload to the `home` folder:
+- `/` download lines for selected projects (`projects` in `scripts/curation.json`), forks left out
+- `/all/` every package by registry, with download totals
+- `/about/` and `/contact/`
 
 ```bash
-$ scp index.html deploy@api.smbcloud.xyz:
-$ scp -r src deploy@api.smbcloud.xyz:
+make data    # refresh data/publications.json from the registries and GitHub, then render
+make dev     # http://localhost:8000
+make check   # links resolve and every package is in the graphs it belongs to
+make deploy  # see DEPLOY.md
 ```
 
-Then move them to `/var/www/setoelkahfi.com/`:
+`make data` needs a signed-in `gh`. What counts, and which family each name belongs to,
+is set in `scripts/curation.json`:
 
-```bash
-$ sudo mv index.html /var/www/setoelkahfi.com/
-$ sudo mv src /var/www/setoelkahfi.com/src
-```
+- Published packages with an open-source licence, plus a few libraries that live only on GitHub.
+- Name reservations are left out. Republished forks are drawn hollow.
+- GitHub Releases counts every asset download except checksum and signature files. Swift packages
+  are the ones listed on the Swift Package Index.
+- Homebrew formulae and Scoop manifests in our own taps and buckets, and entries in the ACP Registry,
+  are dated by their first commit. MCP Registry servers are dated by their earliest version. None of
+  these four adds a download count.
+- npm per-platform binaries count as part of their parent package, and their downloads are not counted.
+- Daily download lines come from crates.io, npm and PyPI (without mirrors). PyPI totals cover the
+  180 days pypistats.org keeps, and pub.dev the last 30. Maven, Swift and GitHub publish none.
 
-## nginx
+The `index.html` files are generated. Edit `src/` (`template.html` is the shared layout),
+`assets/` or `scripts/build.py` instead.
 
-Download the **nginx** config for this website:
-
-```bash
-$ scp deploy@api.smbcloud.xyz:/etc/nginx/sites-enabled/setoelkahfi.com .smb/nginx-setoelkahfi.com
-```
+Familjen Grotesk is under the SIL Open Font License (`assets/fonts/OFL.txt`).
