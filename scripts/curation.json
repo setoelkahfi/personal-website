@@ -1,0 +1,48 @@
+{
+  "crates_user_id": 196605,
+  "npm_maintainer": "setoelkahfi",
+  "pypi": ["smbcloud-cli", "xcrs", "sigit-code", "sigit-si-cli", "onde-cli", "onde-code", "splitfire-agent"],
+  "gems": ["smbcloud-auth", "smbcloud-model", "smbcloud-email", "onde-inference"],
+  "winget": [["smbCloud.CLI", "s/smbCloud/CLI"], ["getSigit.siGitCode", "g/getSigit/siGitCode"]],
+  "homebrew": [
+    ["smbcloudXYZ/homebrew-tap", "cli"], ["smbcloudXYZ/homebrew-tap", "ascapi"], ["smbcloudXYZ/homebrew-tap", "proses"],
+    ["ondeinference/homebrew-tap", "onde"], ["getsigit/homebrew-tap", "sigit"], ["edagents/homebrew-tap", "eda"],
+    ["SplitFireAI/homebrew-tap", "splitfire-agent"], ["lintang-ai/homebrew-tap", "lnt"]
+  ],
+  "scoop": [
+    ["smbcloudXYZ/scoop-bucket", "smb"], ["ondeinference/scoop-bucket", "onde"], ["getsigit/scoop-bucket", "sigit"],
+    ["edagents/scoop-bucket", "eda"], ["SplitFireAI/scoop-bucket", "splitfire-agent"], ["lintang-ai/scoop-bucket", "lnt"]
+  ],
+  "mcp": ["io.github.smbcloudXYZ/smbcloud-cli", "io.github.smbcloudXYZ/xcrs", "io.github.smbcloudXYZ/ascapi", "si.sigit/cli"],
+  "acp": ["sigit"],
+  "projects": ["smbCloud", "Onde Inference", "siGit", "Ed"],
+  "nuget_owner": "setoelkahfi",
+  "pub": ["onde_inference", "onde_cli"],
+  "maven": { "group": "com.ondeinference", "artifacts": ["onde-inference", "onde-inference-android", "onde-inference-jvm"] },
+  "huggingface": ["ondeinference"],
+  "repos": [
+    ["smbcloudXYZ/smbcloud-deploy-action", "GitHub"],
+    ["setoelkahfi/garust-debian", "GitHub"],
+    ["getsigit/sigit-vscode", "GitHub"],
+    ["smbcloudXYZ/smbcloud-zed-extension", "GitHub"]
+  ],
+  "owners": ["setoelkahfi", "keypair34", "paydii", "smbcloudXYZ", "SplitFireAI", "TheStableFoundation", "ondeinference", "getsigit", "edagents", "lintang-ai", "SwiftyID", "GresIQ", "XCRSTest", "smbCloudMail"],
+  "exclude": {
+    "app-fun": "name reservation",
+    "app-pkt": "name reservation",
+    "bayar": "name reservation",
+    "@lintang-ai/lnt": "licence is not open source",
+    "Lintang.Cli": "licence is not open source",
+    "lintang-ai/tap/lnt": "licence is not open source",
+    "lintang-ai/lnt": "licence is not open source"
+  },
+  "retired_prefixes": ["smbpndk-", "@smbpndk/", "app-oten"],
+  "fork_prefixes": ["onde-mistralrs", "onde-candle", "onde-tqdm", "onde-sysctl", "onde-openai-harmony"],
+  "families": [
+    ["siGit", ["sigit", "si.sigit/", "getsigit/", "@getsigit/", "@smbcloud/sigit", "SiGit.", "getSigit."]],
+    ["SplitFire AI", ["splitfire", "@splitfireai/", "SplitFireAI/"]],
+    ["Ed", ["ed-", "@edagents/", "edagents/"]],
+    ["Onde Inference", ["onde", "@ondeinference/", "Onde.", "com.ondeinference", "ondeinference/"]],
+    ["smbCloud", ["smbcloud-wallet-!", "smbcloud", "@smbcloud/", "smbpndk", "@smbpndk/", "SmbCloud.", "smbCloud.", "smbcloudXYZ/", "app-oten", "gresiq", "s6n", "xcrs", "proses", "io.github.smbcloudXYZ/"]]
+  ]
+}

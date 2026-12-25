@@ -1,0 +1,14 @@
+name = "setoelkahfi.com"
+description = "Seto Elkahfi's personal site"
+
+[project]
+id = 1590
+# The App the artifact deploy publishes to. The server allocates the target dir.
+frontend_app_id = "738c8a22-0ab4-4ca9-b323-621c00c3980f"
+name = "Personal Branding"
+# static: nginx serves the directory off disk. No build, no process, no port.
+runner = 1
+deployment_method = 1
+repository = "setoelkahficom"
+description = "Seto Elkahfi's personal site"
+source = "."
