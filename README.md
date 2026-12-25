@@ -31,3 +31,5 @@ The `index.html` files are generated. Edit `src/` (`template.html` is the shared
 `assets/` or `scripts/build.py` instead.
 
 Familjen Grotesk is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+The code is under the Apache License 2.0 (`LICENSE`).
