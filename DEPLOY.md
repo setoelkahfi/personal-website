@@ -17,8 +17,18 @@ make deploy-dry   # list what would ship
 make deploy       # publish, then wait for /version.txt to report this commit
 ```
 
-Shipped: `index.html`, `favicon.svg`, `og.png`, `assets/` and `version.txt`. Deploy from a
+Shipped: the four `index.html` pages, `favicon.svg`, `og.png`, `assets/` and `version.txt`. Deploy from a
 commit, since `version.txt` records `HEAD`.
 
 The previous static files are still in `/var/www/setoelkahfi.com`. To go back to them, restore
 `/etc/nginx/backups/setoelkahfi.com.20261225` over the vhost, run `sudo nginx -t` and reload.
+
+## setoelkahfi.se
+
+Meant to redirect to setoelkahfi.com. Not set up yet. DNS is managed at Svenska Domäner: the A record for
+`setoelkahfi.se` points at `159.69.86.233`, and `www` follows it. The MX and TXT records
+carry email and stay as they are.
+
+The nginx site is `.smb/nginx-setoelkahfi.se`. The certificate comes from
+`sudo certbot certonly --webroot -w /var/lib/smbcloud/acme -d setoelkahfi.se -d www.setoelkahfi.se`,
+so the port 80 block has to be live before the 443 block is added.

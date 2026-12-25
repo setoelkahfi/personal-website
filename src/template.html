@@ -3,85 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seto Elkahfi: open-source developer tools and on-device AI</title>
+<title>$title</title>
 <meta name="description" content="$description">
-<link rel="canonical" href="https://setoelkahfi.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://setoelkahfi.com/$path">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Seto Elkahfi">
+<meta property="og:title" content="$title">
 <meta property="og:description" content="$description">
-<meta property="og:url" content="https://setoelkahfi.com/">
+<meta property="og:url" content="https://setoelkahfi.com/$path">
 <meta property="og:image" content="https://setoelkahfi.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=$version">
+<link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=$version">
+<style>$rules</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Seto Elkahfi","url":"https://setoelkahfi.com/","sameAs":["https://github.com/setoelkahfi","https://crates.io/users/setoelkahfi","https://www.npmjs.com/~setoelkahfi"]}</script>
-<script defer src="assets/site.js?v=$version"></script>
+<script defer src="/assets/site.js?v=$version"></script>
 </head>
-<body>
+<body class="$page">
 <header class="wrap">
-  <div class="masthead">
-    <h1>Seto Elkahfi</h1>
+  <div class="bar">
+    <nav aria-label="Pages">$nav</nav>
     <nav aria-label="Profiles">
       <a href="https://github.com/setoelkahfi">GitHub</a>
       <a href="https://crates.io/users/setoelkahfi">crates.io</a>
       <a href="https://www.npmjs.com/~setoelkahfi">npm</a>
     </nav>
+    <button type="button" class="theme" aria-pressed="false" hidden>Dark mode</button>
   </div>
-  <p class="lede">I build open-source developer tools and <span class="nowrap">on-device</span> AI, from Stockholm.</p>
+  <h1>$heading</h1>
+  $lede
 </header>
 
-<main>
-<section class="wrap" aria-labelledby="h-timeline">
-  <h2 id="h-timeline">What I have published, and when</h2>
-  <p class="note">$summary</p>
-  <ul class="key" aria-label="Key">
-    <li><span class="dot"></span>Built or maintained by me</li>
-    <li><span class="dot hollow"></span>Fork I republished for my own builds</li>
-  </ul>
-  <a class="skip" href="#list">Skip to the full list</a>
-  <figure class="timeline">
-    $timeline_wide
-    $timeline_narrow
-  </figure>
-</section>
-
-<div class="wrap pair">
-  <section aria-labelledby="h-downloads">
-    <h2 id="h-downloads">Most downloaded crates</h2>
-    <p class="note">$downloads_note</p>
-    <ol class="bars downloads">$downloads</ol>
-  </section>
-  <section aria-labelledby="h-upstream">
-    <h2 id="h-upstream">Merged into other projects</h2>
-    <p class="note">$upstream_note</p>
-    <ol class="bars upstream">$upstream</ol>
-  </section>
-</div>
-
-<section class="wrap" id="list" aria-labelledby="h-list">
-  <h2 id="h-list">Everything published</h2>
-  <form class="filters" hidden>
-    <label>Family <select name="family"><option value="">All</option>$family_options</select></label>
-    <label>Registry <select name="registry"><option value="">All</option>$registry_options</select></label>
-    <label>Search <input type="search" name="q" autocomplete="off"></label>
-    <output aria-live="polite"></output>
-  </form>
-  $list
-  <p class="empty" hidden>Nothing matches. Clear the search or choose All.</p>
-</section>
-
-<section class="wrap" id="upstream" aria-labelledby="h-prs">
-  <h2 id="h-prs">Every merged pull request</h2>
-  $prs
-</section>
-</main>
+<main class="wrap">
+$content</main>
 
 <footer class="wrap">
   <p class="thanks" lang="id">Menjadi mungkin berkat LPDP</p>
   <p class="note">Figures from the public registries and GitHub, as of $as_of.</p>
 </footer>
-<div id="tip" role="tooltip" hidden><strong></strong><span></span></div>
+<div id="tip" role="tooltip" aria-live="polite" hidden><strong></strong><span></span></div>
 </body>
 </html>

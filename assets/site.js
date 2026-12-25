@@ -1,4 +1,4 @@
-// Tooltip for the timeline, filters for the list. The page reads fully without this file.
+// Tooltip for the graph. The page and its filter work without this file.
 const tip = document.getElementById("tip");
 const [tipName, tipMeta] = tip.children;
 
@@ -33,7 +33,7 @@ function nearest(svg, event) {
   return best;
 }
 
-for (const svg of document.querySelectorAll(".timeline svg")) {
+for (const svg of document.querySelectorAll(".timeline svg:not(.line)")) {
   let touch = false;
   svg.addEventListener("pointerdown", (e) => (touch = e.pointerType === "touch"));
   svg.addEventListener("pointermove", (e) => {
@@ -61,31 +61,65 @@ for (const svg of document.querySelectorAll(".timeline svg")) {
 addEventListener("scroll", hide, { passive: true });
 addEventListener("keydown", (e) => e.key === "Escape" && hide());
 
-const form = document.querySelector(".filters");
-form.hidden = false;
-form.addEventListener("submit", (e) => e.preventDefault());
-form.addEventListener("input", () => {
-  const { family, registry, q } = Object.fromEntries(new FormData(form));
-  const needle = q.trim().toLowerCase();
-  let count = 0;
-  for (const table of document.querySelectorAll("#list table")) {
-    let inTable = 0;
-    for (const row of table.tBodies[0].rows) {
-      const ok = (!family || row.dataset.family === family) && (!registry || row.dataset.registry === registry) && (!needle || row.cells[0].textContent.toLowerCase().includes(needle));
-      row.hidden = !ok;
-      if (ok) inTable++;
-    }
-    table.hidden = !inTable;
-    count += inTable;
-  }
-  form.querySelector("output").textContent = family || registry || needle ? `${count} shown` : "";
-  document.querySelector("#list .empty").hidden = count > 0;
-});
+addEventListener("change", hide);
 
-// A project picked in the chart opens its pull requests.
-function openTarget() {
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target?.tagName === "DETAILS") target.open = true;
+// Daily downloads: the day under the pointer, or stepped to with the arrow keys.
+for (const svg of document.querySelectorAll("svg.line")) {
+  const values = svg.dataset.values.split(",").map(Number);
+  const [left, right, top, bottom, high] = ["left", "right", "top", "bottom", "high"].map((k) => +svg.dataset[k]);
+  const at = svg.querySelector(".at");
+  let index = values.length - 1;
+  const read = (n) => {
+    index = Math.max(0, Math.min(values.length - 1, n));
+    const x = left + (index * (right - left)) / (values.length - 1);
+    const y = bottom - (values[index] / high) * (bottom - top);
+    at.setAttribute("cx", x);
+    at.setAttribute("cy", y);
+    const date = new Date(`${svg.dataset.start}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + index);
+    tipName.textContent = `${values[index].toLocaleString("en-US")} downloads`;
+    tipMeta.textContent = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    tip.hidden = false;
+    const dot = at.getBoundingClientRect();
+    const box = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(dot.x - box.width / 2, innerWidth - box.width - 8))}px`;
+    tip.style.top = `${dot.y - box.height - 10 < 8 ? dot.bottom + 10 : dot.y - box.height - 10}px`;
+  };
+  const clear = () => {
+    at.setAttribute("cx", -9);
+    hide();
+  };
+  const point = (e) => {
+    const box = svg.getBoundingClientRect();
+    const x = ((e.clientX - box.x) / box.width) * svg.viewBox.baseVal.width;
+    read(Math.round(((x - left) / (right - left)) * (values.length - 1)));
+  };
+  svg.addEventListener("pointermove", point);
+  svg.addEventListener("pointerdown", point);
+  svg.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && clear());
+  svg.addEventListener("focus", () => read(index));
+  svg.addEventListener("blur", clear);
+  svg.addEventListener("keydown", (e) => {
+    const to = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: values.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    read(to);
+  });
 }
-addEventListener("hashchange", openTarget);
-openTarget();
+
+// Dark mode follows the system until the button says otherwise.
+const theme = document.querySelector(".theme");
+const system = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
+const paint = () => theme.setAttribute("aria-pressed", isDark());
+theme.hidden = false;
+theme.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch {}
+  paint();
+});
+system.addEventListener("change", paint);
+paint();

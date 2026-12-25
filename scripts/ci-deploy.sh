@@ -31,7 +31,7 @@ VERSION_URL="https://setoelkahfi.com/version.txt"
 VERIFY_SECONDS=30
 
 # The servable set. The site has no build, so its source is what ships.
-FILES=(index.html favicon.svg og.png assets)
+FILES=(index.html all about contact favicon.svg og.png assets)
 
 config_value() {
     sed -n "s/^$1 *= *\"\{0,1\}\([^\"]*\)\"\{0,1\} *\$/\1/p" .smb/config.toml | head -n 1

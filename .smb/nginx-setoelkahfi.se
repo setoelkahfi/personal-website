@@ -1,0 +1,28 @@
+# setoelkahfi.se redirects to setoelkahfi.com, keeping the path.
+# Lives at /etc/nginx/sites-enabled/setoelkahfi.se on nbg. See DEPLOY.md.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name setoelkahfi.se www.setoelkahfi.se;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/lib/smbcloud/acme;
+        default_type text/plain;
+    }
+
+    location / {
+        return 301 https://setoelkahfi.com$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name setoelkahfi.se www.setoelkahfi.se;
+
+    ssl_certificate /etc/letsencrypt/live/setoelkahfi.se/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/setoelkahfi.se/privkey.pem;
+
+    return 301 https://setoelkahfi.com$request_uri;
+}
