@@ -1,0 +1,41 @@
+{
+  "crates_user_id": 196605,
+  "npm_maintainer": "setoelkahfi",
+  "github_accounts": ["setoelkahfi", "keypair34", "paydii"],
+  "own_owners": ["setoelkahfi", "keypair34", "paydii", "smbcloudXYZ", "SplitFireAI", "TheStableFoundation", "ondeinference", "getsigit", "GresIQ", "XCRSTest", "lintang-ai", "edagents", "smbCloudMail"],
+  "not_upstream": ["SwiftyID", "kelvin-soen/OndeCode"],
+  "pypi": ["smbcloud-cli", "xcrs", "sigit-code", "sigit-si-cli", "onde-cli", "onde-code", "splitfire-agent"],
+  "gems": ["smbcloud-auth", "smbcloud-model"],
+  "nuget_owner": "setoelkahfi",
+  "pub": ["onde_inference", "onde_cli"],
+  "maven": { "group": "com.ondeinference", "artifacts": ["onde-inference", "onde-inference-android", "onde-inference-jvm"] },
+  "huggingface": ["ondeinference"],
+  "repos": [
+    ["ondeinference/onde-swift", "Swift"],
+    ["edagents/ed-swift", "Swift"],
+    ["smbcloudXYZ/smbcloud-auth-swift", "Swift"],
+    ["SplitFireAI/demucs-swift", "Swift"],
+    ["setoelkahfi/JomloTableView", "Swift"],
+    ["ondeinference/JomloCollectionView", "Swift"],
+    ["smbcloudXYZ/smbcloud-deploy-action", "GitHub"],
+    ["setoelkahfi/garust-debian", "GitHub"],
+    ["getsigit/sigit-vscode", "GitHub"],
+    ["smbcloudXYZ/smbcloud-zed-extension", "GitHub"]
+  ],
+  "exclude": {
+    "app-fun": "name reservation",
+    "app-pkt": "name reservation",
+    "bayar": "name reservation",
+    "@lintang-ai/lnt": "licence is not open source",
+    "Lintang.Cli": "licence is not open source"
+  },
+  "retired_prefixes": ["smbpndk-", "@smbpndk/", "app-oten"],
+  "fork_prefixes": ["onde-mistralrs", "onde-candle", "onde-tqdm", "onde-sysctl", "onde-openai-harmony"],
+  "families": [
+    ["siGit", ["sigit", "getsigit/", "@getsigit/", "@smbcloud/sigit", "SiGit."]],
+    ["SplitFire AI", ["splitfire", "@splitfireai/", "SplitFireAI/"]],
+    ["Ed", ["ed-", "@edagents/", "edagents/"]],
+    ["Onde Inference", ["onde", "@ondeinference/", "Onde.", "com.ondeinference", "ondeinference/onde"]],
+    ["smbCloud", ["smbcloud-wallet-!", "smbcloud", "@smbcloud/", "smbpndk", "@smbpndk/", "SmbCloud.", "smbcloudXYZ/", "app-oten", "gresiq", "s6n", "xcrs"]]
+  ]
+}

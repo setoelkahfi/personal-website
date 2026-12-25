@@ -1,33 +1,22 @@
-# personal-website
+# setoelkahfi.com
 
-This is the source and **nginx** config file for my personal website.
-
-## deployment
-
-Given you have the key to the server:
+One static page that graphs my open-source publications and lists all of them.
 
 ```bash
-$ scp index.html deploy@api.smbcloud.xyz:/var/www/setoelkahfi.com
+make data    # refresh data/publications.json from the registries and GitHub, then render
+make dev     # http://localhost:8000
+make check   # links resolve and every publication is listed exactly once
+make deploy  # see DEPLOY.md
 ```
 
-Of course that will not work because of the `permission denied` error. So, upload to the `home` folder:
+`make data` needs a signed-in `gh`. What counts, and which family each name belongs to,
+is set in `scripts/curation.json`:
 
-```bash
-$ scp index.html deploy@api.smbcloud.xyz:
-$ scp -r src deploy@api.smbcloud.xyz:
-```
+- Published packages with an open-source licence, a few libraries that live only on GitHub,
+  and pull requests merged into projects I don't own.
+- Name reservations are left out. Republished forks are marked as forks.
+- npm per-platform binaries count as part of their parent package.
 
-Then move them to `/var/www/setoelkahfi.com/`:
+`index.html` is generated. Edit `src/template.html`, `assets/` or `scripts/build.py` instead.
 
-```bash
-$ sudo mv index.html /var/www/setoelkahfi.com/
-$ sudo mv src /var/www/setoelkahfi.com/src
-```
-
-## nginx
-
-Download the **nginx** config for this website:
-
-```bash
-$ scp deploy@api.smbcloud.xyz:/etc/nginx/sites-enabled/setoelkahfi.com .smb/nginx-setoelkahfi.com
-```
+Familjen Grotesk is under the SIL Open Font License (`assets/fonts/OFL.txt`).
